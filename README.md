@@ -11,8 +11,9 @@ Hosted on GitHub Pages. Structure:
   (Chelsea Market and Nunito, both under the SIL Open Font License).
 
 Rules: no prices on the page, no sign-up form, no em dash characters in any
-text, Book 3 stays off the page until its Amazon page shows a price and a
-buy button (owner decision). New pages are added 2 to 3 per week, each with
+text. Book 3 (Two Pencils, One Road, B0HY5JYD8T) is on the page by owner
+decision; when Amazon shows a buy button, remove the sentence "Brand new: the
+buy button may take a few days to appear." New pages are added 2 to 3 per week, each with
 its own permanent anchor link. Never change a card id: live pins link to it.
 
 ## Adding a page

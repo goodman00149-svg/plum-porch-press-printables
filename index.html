@@ -52,6 +52,8 @@ nav a:hover{color:var(--plum2);box-shadow:inset 0 -3px var(--plum2)}
 h2{font-size:clamp(30px,3.4vw,42px);color:var(--plum)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px;margin-top:30px}
 .grid.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.grid.c6{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:22px}
+.c6 .lnk{display:none}
 .card{display:flex;flex-direction:column;border-radius:4px}
 .big{grid-area:span 2/span 2}
 .sheet{display:block;background:#fff;box-shadow:0 0 0 1px rgba(43,26,36,.13),0 1px 2px rgba(43,26,36,.14),0 14px 22px -14px rgba(43,26,36,.42);transition:transform .18s ease-out}
@@ -77,19 +79,19 @@ h2{font-size:clamp(30px,3.4vw,42px);color:var(--plum)}
 .print b{font-weight:900}
 .books{background:var(--plum);color:#fff;padding:64px var(--side) 76px}
 .books h2{color:#fff}
-.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:34px}
-.shelf article{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
-.shelf img{border-radius:2px 5px 5px 2px;box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:34px}
+.shelf article{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-content:start}
+.shelf img{width:100%;max-width:260px;border-radius:2px 5px 5px 2px;box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
 .shelf h3{font-size:23px;line-height:1.25;font-weight:800;text-wrap:balance}
 .shelf p{margin:10px 0 20px;color:#f6e6ee}
 footer{background:#360d23;color:#f6e6ee;padding:34px var(--side) 40px;display:flex;flex-wrap:wrap;gap:10px 40px;align-items:baseline;justify-content:space-between}
 
 @media(max-width:1000px){
 .grid{gap:34px 22px}
-.grid.c5{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
+.grid.c5,.grid.c6{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
 .card:not(.big) .lnk{display:none}
 .get{font-size:16px}
-.shelf article{grid-template-columns:minmax(0,1fr);align-items:start}.shelf img{max-width:240px}
+.shelf{gap:28px}
 .say{padding-right:28px}
 }
 @media(max-width:760px){
@@ -103,7 +105,7 @@ html{scroll-padding-top:62px}
 .art img{position:static;height:auto;aspect-ratio:1/.78;object-position:50% 25%}
 nav div{gap:22px}nav a{line-height:50px}
 .set{padding-block:42px 46px}
-.grid,.grid.c5,.grid.c4{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px;margin-top:22px}
+.grid,.grid.c5,.grid.c6,.grid.c4{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px;margin-top:22px}
 .big{grid-area:auto/span 2}
 .card h3{font-size:16px}.big h3{font-size:21px}
 .get{column-gap:14px}
@@ -120,14 +122,14 @@ nav div{gap:22px}nav a{line-height:50px}
 <p class="brand">Plum Porch Press</p>
 <h1>Free pages to print, solve and color</h1>
 <p class="lead">Mazes, coloring pages, puzzles and road trip games for kids ages 6 to 9, with Tansy the prairie dog along for the ride.</p>
-<p class="go"><a class="btn" href="#mazes"><span>See all <span data-count>36</span> pages</span></a><a class="quiet" href="#books">Our books</a></p>
+<p class="go"><a class="btn" href="#mazes"><span>See all <span data-count>13</span> pages</span></a><a class="quiet" href="#books">Our books</a></p>
 </div>
 <picture class="art"><source media="(max-width:760px)" srcset="assets/hero-small.jpg"><img src="assets/hero.jpg" width="1500" height="1395" alt="Tansy the prairie dog holding a lantern at a lakeside campsite at sunset, with a tent, a canoe and a bluebird" fetchpriority="high"></picture>
 </header>
-<nav aria-label="Kinds of pages"><div><a href="#mazes">Mazes</a><a href="#coloring">Coloring pages</a><a href="#look-closely">Look closely</a><a href="#road-trip">For the road</a><a href="#draw-and-make">Draw, write and make</a></div></nav>
+<nav aria-label="Kinds of pages"><div><a href="#mazes">Mazes and searches</a><a href="#road-trip">For the road</a><a href="#draw-and-make">Color, draw and make</a></div></nav>
 <main>
 <section class="set" aria-labelledby="mazes">
-<h2 id="mazes">Mazes</h2>
+<h2 id="mazes">Mazes and searches</h2>
 <div class="grid c4">
 <article class="card big" id="FREE6_GPT_12_giantmaze">
 <a class="sheet" href="files/FREE6_GPT_12_giantmaze.pdf"><img src="thumbs/FREE6_GPT_12_giantmaze_large.jpg" alt="The Giant Road Trip Maze, printable page" width="500" height="647" loading="lazy"></a>
@@ -135,32 +137,6 @@ nav div{gap:22px}nav a{line-height:50px}
 <p>Drive from home to the beach and pass all three stars on the way. The biggest maze here.</p>
 <div class="get"><a class="dl" href="files/FREE6_GPT_12_giantmaze.pdf" download>Download</a><a class="ans" href="files/FREE6_GPT_12_giantmaze_answer.pdf">Answers</a><button class="lnk" type="button" data-link="#FREE6_GPT_12_giantmaze">Copy link</button></div>
 </article>
-<article class="card" id="FREE_GPT_1_maze">
-<a class="sheet" href="files/FREE_GPT_1_maze.pdf"><img src="thumbs/FREE_GPT_1_maze.jpg" alt="Road Trip Maze: Help Tansy Reach the Picnic, printable page" width="500" height="647" loading="lazy"></a>
-<h3>Road Trip Maze: Help Tansy Reach the Picnic</h3>
-<div class="get"><a class="dl" href="files/FREE_GPT_1_maze.pdf" download>Download</a><a class="ans" href="files/FREE_GPT_1_maze_answer.pdf">Answers</a><button class="lnk" type="button" data-link="#FREE_GPT_1_maze">Copy link</button></div>
-</article>
-</div>
-</section>
-<section class="set" aria-labelledby="coloring">
-<h2 id="coloring">Coloring pages</h2>
-<div class="grid c5">
-<article class="card" id="FREE6_GPT_14_snowcoloring">
-<a class="sheet" href="files/FREE6_GPT_14_snowcoloring.pdf"><img src="thumbs/FREE6_GPT_14_snowcoloring.jpg" alt="Tansy&#x27;s Snow Day, printable page" width="500" height="647" loading="lazy"></a>
-<h3>Tansy&#x27;s Snow Day</h3>
-<div class="get"><a class="dl" href="files/FREE6_GPT_14_snowcoloring.pdf" download>Download</a><button class="lnk" type="button" data-link="#FREE6_GPT_14_snowcoloring">Copy link</button></div>
-</article>
-<article class="card" id="FREE6_GPT_13_valentine">
-<a class="sheet" href="files/FREE6_GPT_13_valentine.pdf"><img src="thumbs/FREE6_GPT_13_valentine.jpg" alt="Tansy Sends a Valentine, printable page" width="500" height="647" loading="lazy"></a>
-<h3>Tansy Sends a Valentine</h3>
-<div class="get"><a class="dl" href="files/FREE6_GPT_13_valentine.pdf" download>Download</a><button class="lnk" type="button" data-link="#FREE6_GPT_13_valentine">Copy link</button></div>
-</article>
-</div>
-</section>
-
-<section class="set" aria-labelledby="look-closely">
-<h2 id="look-closely">Look closely</h2>
-<div class="grid c5">
 <article class="card big" id="FREE6_GPT_01_findtansy">
 <a class="sheet" href="files/FREE6_GPT_01_findtansy.pdf"><img src="thumbs/FREE6_GPT_01_findtansy_large.jpg" alt="Find Tansy: She Is Hiding 10 Times, printable page" width="500" height="647" loading="lazy"></a>
 <h3>Find Tansy: She Is Hiding 10 Times</h3>
@@ -169,10 +145,9 @@ nav div{gap:22px}nav a{line-height:50px}
 </article>
 </div>
 </section>
-
 <section class="set" aria-labelledby="road-trip">
 <h2 id="road-trip">For the road</h2>
-<div class="grid c4">
+<div class="grid c5">
 <article class="card" id="FREE6_GPT_04_licenseplate">
 <a class="sheet" href="files/FREE6_GPT_04_licenseplate.pdf"><img src="thumbs/FREE6_GPT_04_licenseplate.jpg" alt="The Great License Plate Hunt, printable page" width="500" height="647" loading="lazy"></a>
 <h3>The Great License Plate Hunt</h3>
@@ -182,6 +157,11 @@ nav div{gap:22px}nav a{line-height:50px}
 <a class="sheet" href="files/FREE7_GPT_01_roadhunt.pdf"><img src="thumbs/FREE7_GPT_01_roadhunt.jpg" alt="Road Trip Scavenger Hunt, printable page" width="500" height="647" loading="lazy"></a>
 <h3>Road Trip Scavenger Hunt</h3>
 <div class="get"><a class="dl" href="files/FREE7_GPT_01_roadhunt.pdf" download>Download</a><button class="lnk" type="button" data-link="#FREE7_GPT_01_roadhunt">Copy link</button></div>
+</article>
+<article class="card" id="FREE_GPT_1_maze">
+<a class="sheet" href="files/FREE_GPT_1_maze.pdf"><img src="thumbs/FREE_GPT_1_maze.jpg" alt="Road Trip Maze: Help Tansy Reach the Picnic, printable page" width="500" height="647" loading="lazy"></a>
+<h3>Road Trip Maze: Help Tansy Reach the Picnic</h3>
+<div class="get"><a class="dl" href="files/FREE_GPT_1_maze.pdf" download>Download</a><a class="ans" href="files/FREE_GPT_1_maze_answer.pdf">Answers</a><button class="lnk" type="button" data-link="#FREE_GPT_1_maze">Copy link</button></div>
 </article>
 <article class="card" id="FREE6_GPT_09_packinglist">
 <a class="sheet" href="files/FREE6_GPT_09_packinglist.pdf"><img src="thumbs/FREE6_GPT_09_packinglist.jpg" alt="Tansy&#x27;s Packing List, printable page" width="500" height="647" loading="lazy"></a>
@@ -196,8 +176,18 @@ nav div{gap:22px}nav a{line-height:50px}
 </div>
 </section>
 <section class="set" aria-labelledby="draw-and-make">
-<h2 id="draw-and-make">Draw, write and make</h2>
-<div class="grid c4">
+<h2 id="draw-and-make">Color, draw and make</h2>
+<div class="grid c6">
+<article class="card" id="FREE6_GPT_14_snowcoloring">
+<a class="sheet" href="files/FREE6_GPT_14_snowcoloring.pdf"><img src="thumbs/FREE6_GPT_14_snowcoloring.jpg" alt="Tansy&#x27;s Snow Day, printable page" width="500" height="647" loading="lazy"></a>
+<h3>Tansy&#x27;s Snow Day</h3>
+<div class="get"><a class="dl" href="files/FREE6_GPT_14_snowcoloring.pdf" download>Download</a><button class="lnk" type="button" data-link="#FREE6_GPT_14_snowcoloring">Copy link</button></div>
+</article>
+<article class="card" id="FREE6_GPT_13_valentine">
+<a class="sheet" href="files/FREE6_GPT_13_valentine.pdf"><img src="thumbs/FREE6_GPT_13_valentine.jpg" alt="Tansy Sends a Valentine, printable page" width="500" height="647" loading="lazy"></a>
+<h3>Tansy Sends a Valentine</h3>
+<div class="get"><a class="dl" href="files/FREE6_GPT_13_valentine.pdf" download>Download</a><button class="lnk" type="button" data-link="#FREE6_GPT_13_valentine">Copy link</button></div>
+</article>
 <article class="card" id="FREE6_GPT_02_howtodraw">
 <a class="sheet" href="files/FREE6_GPT_02_howtodraw.pdf"><img src="thumbs/FREE6_GPT_02_howtodraw.jpg" alt="How to Draw Tansy, printable page" width="500" height="647" loading="lazy"></a>
 <h3>How to Draw Tansy</h3>
@@ -225,7 +215,7 @@ nav div{gap:22px}nav a{line-height:50px}
 <h2 id="printing">Printing them at home</h2>
 <ul>
 <li><b>US Letter paper.</b> Every page is one 8.5 x 11 inch PDF. On A4, choose “Fit to page”.</li>
-<li><b>Black ink is enough</b> for the coloring pages, color by number and mazes.</li>
+<li><b>Black ink is enough</b> for the coloring pages and mazes.</li>
 <li><b>Answer keys are separate files,</b> so you can keep them up front.</li>
 </ul>
 </section>
@@ -236,6 +226,8 @@ nav div{gap:22px}nav a{line-height:50px}
 <div><h3>Road Trip Activity Book for Kids</h3><p>100 activities for the car: mazes, word searches, crosswords, puzzles, coloring and games. Ages 6 to 9.</p><a class="btn" href="https://www.amazon.com/dp/B0HY22Q7NY">See it on Amazon</a></div></article>
 <article><a href="https://www.amazon.com/dp/B0HXMM82JV"><img src="assets/book-country-trails.jpg" width="560" height="725" loading="lazy" alt="Cover of Country Trails, a color by number book"></a>
 <div><h3>Country Trails: Color by Number</h3><p>45 countryside pictures to color by number, plus 9 color games and full-color answers. Ages 6 to 8.</p><a class="btn" href="https://www.amazon.com/dp/B0HXMM82JV">See it on Amazon</a></div></article>
+<article><a href="https://www.amazon.com/dp/B0HY5JYD8T"><img src="assets/book-two-pencils.jpg" width="560" height="725" loading="lazy" alt="Cover of Two Pencils, One Road: 100 Travel Games for Two"></a>
+<div><h3>Two Pencils, One Road</h3><p>100 travel games for two, made for the back seat, and 25 of them can be played alone. Ages 6 to 12. Brand new: the buy button may take a few days to appear.</p><a class="btn" href="https://www.amazon.com/dp/B0HY5JYD8T">See it on Amazon</a></div></article>
 </div>
 </section>
 <footer><p class="brand">Plum Porch Press</p><p>Free for home and classroom use. New pages are added every week.</p></footer>
