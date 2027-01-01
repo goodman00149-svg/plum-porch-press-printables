@@ -2,6 +2,8 @@
 // Runs on every GET under /files/ on Cloudflare Pages. Serves the file as
 // usual and records one event per download in the DOWNLOADS KV namespace:
 // file name, time (UTC), and referrer. No cookies, no visitor data stored.
+// Each event is stored under its own unique key ("evt:<time>:<random>"),
+// so there is no cap and no read-modify-write race between downloads.
 export async function onRequestGet(context) {
   const response = await context.next();
   try {
@@ -13,17 +15,8 @@ export async function onRequestGet(context) {
         t: new Date().toISOString(),
         r: context.request.headers.get("referer") || ""
       };
-      context.waitUntil((async () => {
-        let events = [];
-        try {
-          const raw = await context.env.DOWNLOADS.get("events");
-          events = raw ? JSON.parse(raw) : [];
-          if (!Array.isArray(events)) events = [];
-        } catch (e) { events = []; }
-        events.push(event);
-        if (events.length > 500) events = events.slice(events.length - 500);
-        await context.env.DOWNLOADS.put("events", JSON.stringify(events));
-      })());
+      const key = "evt:" + event.t + ":" + crypto.randomUUID();
+      context.waitUntil(context.env.DOWNLOADS.put(key, JSON.stringify(event)));
     }
   } catch (e) {
     // Tracking must never break a download.

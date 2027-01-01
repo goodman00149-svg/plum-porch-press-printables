@@ -2,6 +2,8 @@
 // GET /go/<book> records one event in the DOWNLOADS KV namespace (same
 // event shape as the download tracker) and redirects to the book's
 // Amazon page. No cookies, no visitor data stored.
+// Each event is stored under its own unique key ("evt:<time>:<random>"),
+// so there is no cap and no read-modify-write race between clicks.
 const BOOKS = {
   "road-trip": "https://www.amazon.com/dp/B0HY22Q7NY",
   "country-trails": "https://www.amazon.com/dp/B0HXMM82JV",
@@ -21,17 +23,8 @@ export async function onRequestGet(context) {
         t: new Date().toISOString(),
         r: context.request.headers.get("referer") || ""
       };
-      context.waitUntil((async () => {
-        let events = [];
-        try {
-          const raw = await context.env.DOWNLOADS.get("events");
-          events = raw ? JSON.parse(raw) : [];
-          if (!Array.isArray(events)) events = [];
-        } catch (e) { events = []; }
-        events.push(event);
-        if (events.length > 500) events = events.slice(events.length - 500);
-        await context.env.DOWNLOADS.put("events", JSON.stringify(events));
-      })());
+      const key = "evt:" + event.t + ":" + crypto.randomUUID();
+      context.waitUntil(context.env.DOWNLOADS.put(key, JSON.stringify(event)));
     }
   } catch (e) {
     // Tracking must never break the redirect.
